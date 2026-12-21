@@ -1,0 +1,62 @@
+{
+  "buckets": [
+    {
+      "name": "kurgusal-musteri-yedek-bucket",
+      "public_access": true
+    },
+    {
+      "name": "kurgusal-arsiv-bucket",
+      "public_access": false
+    }
+  ],
+  "users": [
+    {
+      "username": "ornek_yonetici_1",
+      "mfa_enabled": false
+    },
+    {
+      "username": "ornek_denetci_2",
+      "mfa_enabled": true
+    }
+  ],
+  "disks": [
+    {
+      "name": "kurgusal-uygulama-diski",
+      "encrypted": false
+    },
+    {
+      "name": "kurgusal-veritabani-diski",
+      "encrypted": true
+    }
+  ],
+  "password_policy": {
+    "min_length": 8,
+    "require_symbols": false
+  },
+  "iam_policies": [
+    {
+      "name": "genis-yetki-politikasi",
+      "permissions": [
+        "read",
+        "write",
+        "*"
+      ]
+    },
+    {
+      "name": "salt-okunur-politika",
+      "permissions": [
+        "read"
+      ]
+    }
+  ],
+  "logging": [
+    {
+      "service": "kurgusal-ag-gecidi",
+      "access_logging": false
+    },
+    {
+      "service": "kurgusal-kimlik-servisi",
+      "access_logging": true
+    }
+  ]
+}
