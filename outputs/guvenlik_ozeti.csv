@@ -1,0 +1,7 @@
+kural_id,baslik,kaynak,severity,oneri,kvkk_riski
+K1,Herkese Açık Bucket,kurgusal-musteri-yedek-bucket,Critical,Bucket erişim ayarını kapatarak public_access değerini false yapın.,Yüksek - Kişisel verilerin internete açık sızıntı riski (KVKK Md. 12)
+K2,MFA Kapalı Hesap,ornek_yonetici_1,Critical,Hesap için MFA doğrulamasını zorunlu hale getirin.,Yüksek - Yetkisiz hesap ele geçirme ve veri erişim riski (KVKK Md. 12)
+K3,Şifrelemesiz Disk,kurgusal-uygulama-diski,High,Disk üzerinde şifrelemeyi etkinleştirin.,Yüksek - Şifresiz depolamada kişisel veri ifşası riski (KVKK Md. 12)
+K4,Gereğinden Geniş Yetki,genis-yetki-politikasi,High,Joker karakter yetkisini kaldırıp yalnızca gerekli izinleri tanımlayın.,Yüksek - Aşırı yetki ile tüm kişisel verilere erişim riski (KVKK Md. 12)
+K5,Zayıf Parola Politikası,password_policy,Medium,Minimum parola uzunluğunu artırın ve sembol kullanımını zorunlu yapın.,Orta - Zayıf parola nedeniyle kimlik ihlali riski (KVKK Md. 12)
+K6,Erişim Loglaması Kapalı,kurgusal-ag-gecidi,Low,Güvenlik denetimi için access_logging ayarını true yapın.,Orta - İhlal tespiti ve denetim izi eksikliği riski (KVKK Md. 12)

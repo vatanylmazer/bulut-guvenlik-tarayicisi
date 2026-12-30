@@ -1,0 +1,66 @@
+{
+  "toplam_bulgu_sayisi": 6,
+  "severity_ozeti": {
+    "Critical": 2,
+    "High": 2,
+    "Medium": 1,
+    "Low": 1
+  },
+  "kvkk_degerlendirmesi": "Bulut yapılandırma taramasında tespit edilen bulgular arasında özellikle herkese açık depolama birimi (K1), MFA koruması olmayan yönetici hesabı (K2), şifrelemesiz disk (K3) ve aşırı geniş IAM yetkisi (K4), 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) Madde 12 kapsamında öngörülen teknik tedbir yükümlülükleri açısından doğrudan kişisel veri sızıntısı ve yetkisiz erişim riski taşımaktadır. Herkese açık bucket ve şifrelenmemiş disk üzerinde tutulabilecek müşteri veya çalışan bilgileri üçüncü kişilerin izinsiz erişimine açık hale gelirken, MFA eksikliği ve joker karakterli (*) yetki tanımları ele geçirilen tek bir kimlik bilgisi üzerinden tüm kişisel veri depolarına erişilmesine yol açabilir. Zayıf parola politikası (K5) hesapların kaba kuvvet saldırılarıyla ele geçirilme olasılığını artırarak dolaylı veri ihlali riski doğururken, erişim loglamasının kapalı olması (K6) ise olası bir kişisel veri ihlalinin ne zaman ve kim tarafından gerçekleştiğinin tespit edilmesini ve yasal bildirim süreçlerinin yürütülmesini zorlaştırmaktadır.",
+  "bulgular": [
+    {
+      "kural_id": "K1",
+      "baslik": "Herkese Açık Bucket",
+      "kaynak": "kurgusal-musteri-yedek-bucket",
+      "severity": "Critical",
+      "aciklama": "Depolama birimi internete herkese açık olarak yapılandırılmıştır.",
+      "oneri": "Bucket erişim ayarını kapatarak public_access değerini false yapın.",
+      "kvkk_riski": "Yüksek - Kişisel verilerin internete açık sızıntı riski (KVKK Md. 12)"
+    },
+    {
+      "kural_id": "K2",
+      "baslik": "MFA Kapalı Hesap",
+      "kaynak": "ornek_yonetici_1",
+      "severity": "Critical",
+      "aciklama": "Kullanıcı hesabında çok faktörlü kimlik doğrulama etkin değildir.",
+      "oneri": "Hesap için MFA doğrulamasını zorunlu hale getirin.",
+      "kvkk_riski": "Yüksek - Yetkisiz hesap ele geçirme ve veri erişim riski (KVKK Md. 12)"
+    },
+    {
+      "kural_id": "K3",
+      "baslik": "Şifrelemesiz Disk",
+      "kaynak": "kurgusal-uygulama-diski",
+      "severity": "High",
+      "aciklama": "Disk birimi durağan veri şifrelemesi olmadan yapılandırılmıştır.",
+      "oneri": "Disk üzerinde şifrelemeyi etkinleştirin.",
+      "kvkk_riski": "Yüksek - Şifresiz depolamada kişisel veri ifşası riski (KVKK Md. 12)"
+    },
+    {
+      "kural_id": "K4",
+      "baslik": "Gereğinden Geniş Yetki",
+      "kaynak": "genis-yetki-politikasi",
+      "severity": "High",
+      "aciklama": "IAM politikası en az ayrıcalık ilkesine aykırı şekilde tam yetki içermektedir.",
+      "oneri": "Joker karakter yetkisini kaldırıp yalnızca gerekli izinleri tanımlayın.",
+      "kvkk_riski": "Yüksek - Aşırı yetki ile tüm kişisel verilere erişim riski (KVKK Md. 12)"
+    },
+    {
+      "kural_id": "K5",
+      "baslik": "Zayıf Parola Politikası",
+      "kaynak": "password_policy",
+      "severity": "Medium",
+      "aciklama": "Parola politikası en az 12 karakter veya sembol zorunluluğu şartını karşılamıyor.",
+      "oneri": "Minimum parola uzunluğunu artırın ve sembol kullanımını zorunlu yapın.",
+      "kvkk_riski": "Orta - Zayıf parola nedeniyle kimlik ihlali riski (KVKK Md. 12)"
+    },
+    {
+      "kural_id": "K6",
+      "baslik": "Erişim Loglaması Kapalı",
+      "kaynak": "kurgusal-ag-gecidi",
+      "severity": "Low",
+      "aciklama": "Servis için erişim kayıtlarının tutulması devre dışı bırakılmıştır.",
+      "oneri": "Güvenlik denetimi için access_logging ayarını true yapın.",
+      "kvkk_riski": "Orta - İhlal tespiti ve denetim izi eksikliği riski (KVKK Md. 12)"
+    }
+  ]
+}
